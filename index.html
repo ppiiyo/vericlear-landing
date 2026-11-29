@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriClear — Non-Custodial Quality-Gate Clearinghouse for AI Agents</title>
+  <meta name="description" content="Pay only when the API or agent tool actually delivers. Non-custodial quality gate + settlement layer. Zero charge on defect. Cryptographic receipts." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #020617; color: #e2e8f0; }
+    .gradient-text { background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-bg { background: radial-gradient(ellipse 90% 60% at 50% -30%, rgba(56,189,248,0.18), transparent 70%); }
+    .glass { background: rgba(15,23,42,0.55); backdrop-filter: blur(16px); border: 1px solid rgba(148,163,184,0.12); }
+    .card { background: rgba(15,23,42,0.65); border: 1px solid rgba(148,163,184,0.12); }
+    .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #38bdf8; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="fixed top-0 inset-x-0 z-50 bg-slate-950/80 backdrop-blur border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold">VC</div>
+        <span class="font-semibold text-white">VeriClear</span>
+      </div>
+      <a href="#contact" class="text-sm font-medium px-3.5 py-1.5 rounded-lg bg-white text-slate-900">Get in touch</a>
+    </div>
+  </nav>
+  <header class="pt-32 pb-20 hero-bg text-center px-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/20 bg-sky-500/10 text-sky-300 text-xs font-medium mb-7">Open source · Apache 2.0 · Track A ready</div>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">Pay only when the<br><span class="gradient-text">API actually delivers</span></h1>
+    <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">Non-custodial quality-gate clearinghouse for AI agents and B2B APIs. Verify schema, latency and quality before settlement. Zero charge on defect.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#contact" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold">Discuss acquisition or partnership</a>
+      <a href="https://github.com/ppiiyo/VeriClear" class="px-6 py-3 rounded-xl border border-slate-700 text-slate-300">View source</a>
+    </div>
+  </header>
+  <section class="py-20 border-t border-white/5 px-6">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label mb-3">The problem</p>
+      <h2 class="text-3xl font-bold text-white mb-4">The trust gap in the agent economy</h2>
+      <p class="text-slate-400 text-lg max-w-2xl mb-12">Agents call paid tools thousands of times a day. There is almost no reliable way to guarantee the response was good before money moves.</p>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="card rounded-2xl p-6"><h3 class="font-semibold text-white mb-2">Charged for defects</h3><p class="text-sm text-slate-400">Bad outputs still get billed. Buyers lose trust.</p></div>
+        <div class="card rounded-2xl p-6"><h3 class="font-semibold text-white mb-2">No independent proof</h3><p class="text-sm text-slate-400">No cryptographic receipt of what was delivered.</p></div>
+        <div class="card rounded-2xl p-6"><h3 class="font-semibold text-white mb-2">Custodial risk</h3><p class="text-sm text-slate-400">Most escrow solutions hold funds. Platforms avoid that risk.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="py-20 border-t border-white/5 px-6 bg-slate-950/50">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="section-label mb-3">How it works</p>
+      <h2 class="text-3xl font-bold text-white mb-4">Verify first. Settle only if it passes.</h2>
+      <p class="text-slate-400 mb-12 max-w-2xl mx-auto">Money never touches VeriClear — only Stripe Connect / x402.</p>
+      <div class="grid md:grid-cols-4 gap-4 text-left max-w-4xl mx-auto">
+        <div class="card rounded-xl p-4"><div class="text-xs text-sky-400 font-mono mb-1">01</div><div class="font-semibold text-white text-sm">Request + Hold</div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-sky-400 font-mono mb-1">02</div><div class="font-semibold text-white text-sm">Pinned Call</div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-sky-400 font-mono mb-1">03</div><div class="font-semibold text-white text-sm">SLA Evaluate</div></div>
+        <div class="card rounded-xl p-4 border-emerald-500/30"><div class="text-xs text-emerald-400 font-mono mb-1">SETTLED / DISPUTED</div><div class="font-semibold text-white text-sm">$0 on defect</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="py-20 border-t border-white/5 px-6">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label mb-3 text-center">For marketplaces</p>
+      <h2 class="text-3xl font-bold text-white mb-8 text-center">Built for Agensi</h2>
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <ul class="space-y-3 text-slate-300">
+            <li>✓ Quality-gate every paid tool call</li>
+            <li>✓ Higher conversion (“only pay when good”)</li>
+            <li>✓ New take-rate on settled volume</li>
+            <li>✓ Cryptographic receipts</li>
+            <li>✓ Clear differentiator</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl p-8">
+          <blockquote class="text-xl text-white font-medium">“Call any tool through Agensi — you only pay when the result meets the quality bar, and you get a cryptographic receipt.”</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-20 border-t border-white/5 px-6">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label mb-3 text-center">Economics</p>
+      <h2 class="text-3xl font-bold text-white mb-10 text-center">Deal structures</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="card rounded-2xl p-6"><div class="text-xs text-sky-400 mb-2">Option A</div><h3 class="font-bold text-white mb-2">Acquisition</h3><div class="text-2xl font-bold text-white">$120k – $280k</div></div>
+        <div class="card rounded-2xl p-6 border-sky-500/40"><div class="text-xs text-sky-400 mb-2">Option B · Recommended</div><h3 class="font-bold text-white mb-2">Partnership</h3><div class="text-2xl font-bold text-white">$40–80k + share</div></div>
+        <div class="card rounded-2xl p-6"><div class="text-xs text-sky-400 mb-2">Option C</div><h3 class="font-bold text-white mb-2">SAFE</h3><div class="text-2xl font-bold text-white">$150–300k</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="py-20 border-t border-white/5 px-6 text-center">
+    <h2 class="text-3xl font-bold text-white mb-5">Let’s talk</h2>
+    <p class="text-slate-400 mb-8 max-w-xl mx-auto">Acquisition, partnership or co-build — open to the structure that creates most value.</p>
+    <a href="mailto:prodazzha44@gmail.com" class="inline-flex px-7 py-3.5 rounded-xl bg-sky-500 text-white font-semibold">prodazzha44@gmail.com</a>
+    <p class="mt-8 text-sm text-slate-500"><a href="https://github.com/ppiiyo/VeriClear" class="text-sky-400">github.com/ppiiyo/VeriClear</a> · Apache 2.0</p>
+  </section>
+  <footer class="py-8 border-t border-white/5 text-center text-xs text-slate-500">VeriClear · 2026</footer>
+</body>
+</html>
