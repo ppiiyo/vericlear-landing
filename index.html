@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>VeriClear — Pay only when the API delivers</title>
-<meta name="description" content="Quality-gate before payment for AI agents and APIs. Zero charge on defect. The trust layer every marketplace will need."/>
+<meta name="description" content="Quality-gate before payment for AI agents and APIs. Zero charge on defect."/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ table.econ td{padding:12px 14px;border-bottom:1px solid rgba(15,20,25,.05)}
 <nav class="fixed top-0 inset-x-0 z-50 nav-bar"><div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
 <a href="#" class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-[#0f1419] flex items-center justify-center"><span class="text-white text-xs font-bold">VC</span></div><span class="font-bold text-[15px]">VeriClear</span></a>
 <div class="hidden sm:flex items-center gap-6 text-[14px] text-[#536471]">
-<a href="#why">Why now</a><a href="#how">How it works</a><a href="#value">Value</a><a href="#deal">The deal</a>
+<a href="#why">Why now</a><a href="#how">How it works</a><a href="#stack">Stack</a><a href="#value">Value</a><a href="#deal">The deal</a>
 </div>
 <a href="#contact" class="text-[14px] font-semibold px-4 py-1.5 rounded-full btn-primary">Get in touch</a>
 </div></nav>
@@ -91,6 +91,50 @@ table.econ td{padding:12px 14px;border-bottom:1px solid rgba(15,20,25,.05)}
 <div class="card rounded-2xl p-5"><h3 class="font-semibold mb-1.5">Rules are enforceable</h3><p class="text-[14px] text-[#536471]">“Zero charge on defect” is how the system works — fail always means no charge.</p></div>
 <div class="card rounded-2xl p-5"><h3 class="font-semibold mb-1.5">Every call leaves a trail</h3><p class="text-[14px] text-[#536471]">A signed receipt for pass or fail. Fewer disputes. Clearer support.</p></div>
 </div></div></section>
+<section id="stack" class="py-16 sm:py-20 px-5">
+<div class="max-w-5xl mx-auto">
+<p class="label mb-2">Under the hood</p>
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Payments, latency, rules</h2>
+<p class="text-[#536471] text-lg max-w-2xl mb-10">What a buyer needs to know about how the gate actually runs — without a full engineering deep-dive.</p>
+<div class="grid md:grid-cols-3 gap-4 mb-8">
+<div class="card rounded-2xl p-6">
+<div class="text-[13px] font-semibold accent mb-2">Payment holds</div>
+<h3 class="font-semibold mb-2">Where money is authorized</h3>
+<p class="text-[14px] text-[#536471] leading-relaxed mb-3">Holds and captures run on external rails. VeriClear does not custody funds.</p>
+<ul class="space-y-2 text-[13px] text-[#536471]">
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">Stripe</strong> — Connect / authorizations & capture (primary path today)</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">x402 / crypto-style settlement</strong> — supported path for agent-native payments</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">Adyen & other gateways</strong> — same hold→capture pattern; integration is adapter work, not a rewrite</span></li>
+</ul>
+</div>
+<div class="card rounded-2xl p-6">
+<div class="text-[13px] font-semibold accent mb-2">Latency</div>
+<h3 class="font-semibold mb-2">What the gate adds</h3>
+<p class="text-[14px] text-[#536471] leading-relaxed mb-3">Extra time is mostly the upstream API itself. The gate’s own work is small.</p>
+<ul class="space-y-2 text-[13px] text-[#536471]">
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">Rule checks</strong> — typically low tens of ms for schema / size / structured checks</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">SLA timer</strong> — wall-clock limit you set; slow upstream fails the call</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">Optional LLM judge</strong> — adds model latency only when enabled for that route</span></li>
+</ul>
+<p class="text-[12px] text-[#536471] mt-3">Order of magnitude: lightweight paths stay well under ~50–100 ms of gate overhead; quality models dominate when used.</p>
+</div>
+<div class="card rounded-2xl p-6">
+<div class="text-[13px] font-semibold accent mb-2">Rules engine</div>
+<h3 class="font-semibold mb-2">How “good enough” is decided</h3>
+<p class="text-[14px] text-[#536471] leading-relaxed mb-3">Policies are composable. Fail any required rule → no charge.</p>
+<ul class="space-y-2 text-[13px] text-[#536471]">
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">JSON Schema</strong> — structure, required fields, types</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">SLA / latency</strong> — max response time; timeouts are defects</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">Heuristics</strong> — empty/placeholder detection, size bounds</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0]">·</span><span><strong class="text-[#0f1419]">LLM-as-a-judge</strong> — optional semantic quality score when rules alone are not enough</span></li>
+</ul>
+</div>
+</div>
+<div class="glass rounded-2xl p-5 sm:p-6 text-[14px] text-[#536471] leading-relaxed">
+<strong class="text-[#0f1419]">In one line:</strong> authorize on Stripe (or x402 / future Adyen-style adapters) → call the tool → evaluate schema + time + optional model judge → capture or cancel. Buyer pays only on pass.
+</div>
+</div>
+</section>
 <section id="value" class="py-16 sm:py-20 px-5"><div class="max-w-5xl mx-auto">
 <p class="label mb-2">What you get</p>
 <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Why a marketplace cares</h2>
@@ -147,8 +191,8 @@ table.econ td{padding:12px 14px;border-bottom:1px solid rgba(15,20,25,.05)}
 <div class="px-5 py-3 bg-[#f7f9f9] text-[12px] text-[#536471]">Volume = only traffic through the gate. Final rates are negotiated. Relevant mainly for partnership path.</div>
 </div>
 <div class="card rounded-2xl p-6 mb-8">
-<h3 class="font-semibold text-lg mb-1">LTV / CAC — conservative view</h3>
-<p class="text-[13px] text-[#536471] mb-5">What changes if “only pay when it works” is real.</p>
+<h3 class="font-semibold text-lg mb-1">LTV / CAC — model for the buyer platform</h3>
+<p class="text-[13px] text-[#536471] mb-5">Illustrative scenario of the <strong class="text-[#0f1419]">effect on a marketplace that integrates the layer</strong> — not VeriClear’s own operating metrics. Numbers are assumptions to stress-test the deal, not reported results.</p>
 <table class="econ"><thead><tr><th>Metric</th><th>Without gate</th><th>With VeriClear</th></tr></thead>
 <tbody>
 <tr><td class="font-medium">Effective margin</td><td>~55–60%</td><td class="accent font-medium">~65–72%</td></tr>
@@ -158,7 +202,7 @@ table.econ td{padding:12px 14px;border-bottom:1px solid rgba(15,20,25,.05)}
 <tr><td class="font-medium">LTV : CAC</td><td>~1.8–2.3×</td><td class="accent font-medium">~2.3–2.8×</td></tr>
 <tr><td class="font-medium">Payback</td><td>5–7 months</td><td class="accent font-medium">4–5 months</td></tr>
 </tbody></table>
-<p class="text-[12px] text-[#536471] mt-4">Deliberately not aggressive. Improvement from fewer refunds, slightly better retention, higher willingness to try paid tools.</p>
+<p class="text-[12px] text-[#536471] mt-4">Model only. Deliberately conservative assumptions (fewer refunds, slightly better retention, higher willingness to try paid tools). Not historical KPIs of VeriClear or of any named buyer.</p>
 </div>
 <div class="card rounded-2xl p-6">
 <h3 class="font-semibold text-lg mb-3">Why acquisition in the $140–220k band</h3>
