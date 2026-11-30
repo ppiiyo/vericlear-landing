@@ -4,218 +4,169 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>VeriClear — Pay only when the API delivers</title>
-<meta name="description" content="Non-custodial quality-gate clearinghouse for AI agents."/>
+<meta name="description" content="Quality-gate before payment for AI agents and APIs. Zero charge on defect. The trust layer every marketplace will need."/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:Inter,-apple-system,sans-serif;background:#f7f9f9;color:#0f1419;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#f7f9f9,#eef3f7 40%,#e8f0f8)}
-.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 18s ease-in-out infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 18s ease-in-out infinite}
 .orb-1{width:520px;height:520px;background:radial-gradient(circle,#93c5fd,transparent 70%);top:-120px;left:-80px}
 .orb-2{width:420px;height:420px;background:radial-gradient(circle,#c4b5fd,transparent 70%);top:20%;right:-100px;animation-delay:-6s}
-.orb-3{width:380px;height:380px;background:radial-gradient(circle,#a5f3fc,transparent 70%);bottom:10%;left:20%;animation-delay:-12s}
-.orb-4{width:280px;height:280px;background:radial-gradient(circle,#fbcfe8,transparent 70%);bottom:-40px;right:15%;animation-delay:-3s}
-@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(30px,-40px,0) scale(1.05)}66%{transform:translate3d(-20px,20px,0) scale(.97)}}
-.grid-fade{position:absolute;inset:0;background-image:linear-gradient(rgba(15,20,25,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(15,20,25,.03) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,black 20%,transparent 75%)}
+.orb-3{width:360px;height:360px;background:radial-gradient(circle,#a5f3fc,transparent 70%);bottom:10%;left:25%;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(24px,-32px,0) scale(1.04)}66%{transform:translate3d(-16px,16px,0) scale(.98)}}
+.grid-fade{position:absolute;inset:0;background-image:linear-gradient(rgba(15,20,25,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(15,20,25,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 55% at 50% 25%,black 15%,transparent 70%)}
 .content{position:relative;z-index:1}
-.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px solid rgba(15,20,25,.06);box-shadow:0 1px 2px rgba(15,20,25,.04),0 8px 24px rgba(15,20,25,.04)}
-.card{background:rgba(255,255,255,.8);border:1px solid rgba(15,20,25,.06);box-shadow:0 1px 2px rgba(15,20,25,.03)}
-.nav-bar{background:rgba(247,249,249,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,20,25,.06)}
+.glass{background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border:1px solid rgba(15,20,25,.06);box-shadow:0 1px 2px rgba(15,20,25,.04),0 8px 24px rgba(15,20,25,.04)}
+.card{background:rgba(255,255,255,.85);border:1px solid rgba(15,20,25,.06);box-shadow:0 1px 2px rgba(15,20,25,.03)}
+.nav-bar{background:rgba(247,249,249,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,20,25,.06)}
 .btn-primary{background:#0f1419;color:#fff}.btn-primary:hover{background:#1a222c}
 .btn-secondary{background:#fff;color:#0f1419;border:1px solid rgba(15,20,25,.12)}
 .accent{color:#1d9bf0}.label{font-size:13px;font-weight:600;color:#536471}
 .flow-wrap{display:flex;align-items:stretch;overflow-x:auto;padding-bottom:8px}
-.flow-node{min-width:140px;max-width:160px;flex:1;background:#fff;border:1px solid rgba(15,20,25,.08);border-radius:16px;padding:16px}
-.flow-arrow{display:flex;align-items:center;padding:0 6px;color:#cfd9de;font-size:18px}
-.flow-end{display:flex;flex-direction:column;gap:8px;min-width:150px}
-.flow-settled{background:#e7f8ef;border:1px solid #a7e3c4;border-radius:12px;padding:12px 14px}
-.flow-disputed{background:#fdecef;border:1px solid #f5c2c7;border-radius:12px;padding:12px 14px}
+.flow-node{min-width:130px;max-width:150px;flex:1;background:#fff;border:1px solid rgba(15,20,25,.08);border-radius:16px;padding:14px 12px}
+.flow-arrow{display:flex;align-items:center;padding:0 4px;color:#cfd9de;font-size:16px}
+.flow-end{display:flex;flex-direction:column;gap:8px;min-width:140px}
+.flow-ok{background:#e7f8ef;border:1px solid #a7e3c4;border-radius:12px;padding:12px}
+.flow-bad{background:#fdecef;border:1px solid #f5c2c7;border-radius:12px;padding:12px}
 table.econ{width:100%;border-collapse:collapse;font-size:14px}
-table.econ th{text-align:left;padding:12px 16px;color:#536471;font-weight:500;border-bottom:1px solid rgba(15,20,25,.08)}
-table.econ td{padding:14px 16px;border-bottom:1px solid rgba(15,20,25,.05)}
+table.econ th{text-align:left;padding:11px 14px;color:#536471;font-weight:500;border-bottom:1px solid rgba(15,20,25,.08)}
+table.econ td{padding:12px 14px;border-bottom:1px solid rgba(15,20,25,.05)}
 </style>
 </head>
 <body>
-<div class="scene"><div class="grid-fade"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
+<div class="scene"><div class="grid-fade"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 <div class="content">
 <nav class="fixed top-0 inset-x-0 z-50 nav-bar"><div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
 <a href="#" class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-[#0f1419] flex items-center justify-center"><span class="text-white text-xs font-bold">VC</span></div><span class="font-bold text-[15px]">VeriClear</span></a>
 <div class="hidden sm:flex items-center gap-6 text-[14px] text-[#536471]">
-<a href="#how">How it works</a><a href="#guarantees">Guarantees</a><a href="#agensi">Agensi</a><a href="#economics">Economics</a><a href="#roi">ROI</a>
+<a href="#why">Why now</a><a href="#how">How it works</a><a href="#value">Value</a><a href="#deal">The deal</a>
 </div>
 <a href="#contact" class="text-[14px] font-semibold px-4 py-1.5 rounded-full btn-primary">Get in touch</a>
 </div></nav>
-<header class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-5"><div class="max-w-3xl mx-auto text-center">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-black/5 text-[13px] text-[#536471] mb-6"><span class="w-1.5 h-1.5 rounded-full bg-[#1d9bf0]"></span> Open source · Apache 2.0 · Track A</div>
-<h1 class="text-[2.5rem] sm:text-5xl md:text-[3.4rem] font-extrabold tracking-tight leading-[1.12] mb-5">Pay only when the<br><span class="accent">API actually delivers</span></h1>
-<p class="text-lg text-[#536471] leading-relaxed mb-9 max-w-xl mx-auto">Non-custodial quality-gate clearinghouse for AI agents and B2B APIs. Verify before settlement. Zero charge on defect.</p>
-<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-<a href="#contact" class="w-full sm:w-auto px-6 py-3 rounded-full font-semibold text-[15px] btn-primary">Discuss acquisition or partnership</a>
-<a href="https://github.com/ppiiyo/VeriClear" class="w-full sm:w-auto px-6 py-3 rounded-full font-semibold text-[15px] btn-secondary">View source on GitHub</a>
+<header class="pt-28 pb-16 sm:pt-36 sm:pb-20 px-5"><div class="max-w-3xl mx-auto text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-black/5 text-[13px] text-[#536471] mb-6 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1d9bf0]"></span> Hardline infrastructure for the agent economy · 2027
 </div>
-<div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
-<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">$0</div><div class="text-[12px] text-[#536471] mt-0.5">on defect</div></div>
-<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">Ed25519</div><div class="text-[12px] text-[#536471] mt-0.5">receipts</div></div>
-<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">Non-custodial</div><div class="text-[12px] text-[#536471] mt-0.5">Stripe / x402</div></div>
-<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">Integer ¢</div><div class="text-[12px] text-[#536471] mt-0.5">ledger</div></div>
+<h1 class="text-[2.4rem] sm:text-5xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.12] mb-5">Pay only when<br><span class="accent">the result is good</span></h1>
+<p class="text-lg text-[#536471] leading-relaxed mb-9 max-w-xl mx-auto">VeriClear sits between the buyer and any paid API or AI tool. It checks quality first. Money moves only if the response passes. Bad output → buyer pays nothing.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+<a href="#contact" class="w-full sm:w-auto px-6 py-3 rounded-full font-semibold text-[15px] btn-primary">Talk about partnership</a>
+<a href="#deal" class="w-full sm:w-auto px-6 py-3 rounded-full font-semibold text-[15px] btn-secondary">See the deal</a>
+</div>
+<div class="mt-14 grid grid-cols-3 gap-3 max-w-lg mx-auto">
+<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">$0</div><div class="text-[12px] text-[#536471] mt-0.5">on bad output</div></div>
+<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">No escrow</div><div class="text-[12px] text-[#536471] mt-0.5">we never hold funds</div></div>
+<div class="glass rounded-2xl py-4 px-3"><div class="text-xl font-bold">Proof</div><div class="text-[12px] text-[#536471] mt-0.5">receipt every call</div></div>
 </div></div></header>
-<section class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<p class="label mb-2">The problem</p>
-<h2 class="text-2xl sm:text-3xl font-bold mb-3">The trust gap in the agent economy</h2>
-<p class="text-[#536471] text-lg max-w-2xl mb-10">Agents call paid tools thousands of times a day. Almost no way to guarantee the response was good before money moves.</p>
-<div class="grid sm:grid-cols-3 gap-4">
-<div class="card rounded-2xl p-5"><div class="w-9 h-9 rounded-xl bg-[#fdecef] flex items-center justify-center mb-3">💸</div><h3 class="font-semibold mb-1.5">Charged for defects</h3><p class="text-[14px] text-[#536471]">Failures still trigger payment.</p></div>
-<div class="card rounded-2xl p-5"><div class="w-9 h-9 rounded-xl bg-[#fff4e0] flex items-center justify-center mb-3">📄</div><h3 class="font-semibold mb-1.5">No independent proof</h3><p class="text-[14px] text-[#536471]">No cryptographic receipt.</p></div>
-<div class="card rounded-2xl p-5"><div class="w-9 h-9 rounded-xl bg-[#eee8ff] flex items-center justify-center mb-3">🔒</div><h3 class="font-semibold mb-1.5">Custodial risk</h3><p class="text-[14px] text-[#536471]">Escrow holds funds — platforms avoid that.</p></div>
+<section id="why" class="py-16 sm:py-20 px-5"><div class="max-w-5xl mx-auto">
+<p class="label mb-2">Why this becomes unavoidable</p>
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">In 2027 this stops being optional</h2>
+<p class="text-[#536471] text-lg max-w-2xl mb-10 leading-relaxed">AI agents already call paid tools at scale. Marketplaces and agent platforms race to own discovery. Almost nobody owns the layer that decides whether the call was good enough to charge for. That layer is about to become table stakes.</p>
+<div class="grid md:grid-cols-3 gap-4 mb-10">
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">The gap</div><p class="text-[15px] text-[#536471] leading-relaxed">Buyers get billed for placeholders, timeouts and garbage. Trust erodes. Support rises. Willingness to pay stays low.</p></div>
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">The shift</div><p class="text-[15px] text-[#536471] leading-relaxed">Big platforms are moving into agent tooling and usage-based APIs. Whoever offers “you only pay when it works” wins conversion and retention.</p></div>
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">The hardline</div><p class="text-[15px] text-[#536471] leading-relaxed">By 2027, quality-gated settlement will be expected infrastructure — the same way fraud checks became non-negotiable for payments.</p></div>
+</div>
+<div class="glass rounded-2xl p-6 sm:p-8">
+<p class="text-[17px] sm:text-lg font-semibold leading-snug mb-3">“Every serious marketplace and agent platform will need a verify-then-settle layer. The ones who ship it early set the standard. The rest will buy or rebuild under pressure.”</p>
+<p class="text-[14px] text-[#536471]">This is the window: distribution is still being fought over. The trust and settlement rail is still open.</p>
 </div></div></section>
-<section id="how" class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<div class="text-center mb-12"><p class="label mb-2">How it works</p><h2 class="text-2xl sm:text-3xl font-bold mb-3">Verify first. Settle only if it passes.</h2><p class="text-[#536471]">Money never touches VeriClear — only Stripe / x402.</p></div>
+<section id="how" class="py-16 sm:py-20 px-5"><div class="max-w-5xl mx-auto">
+<div class="text-center mb-12"><p class="label mb-2">How it works</p><h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Check quality. Then settle.</h2><p class="text-[#536471] max-w-xl mx-auto">Simple idea. Strict rules. Money only moves if the response is good.</p></div>
 <div class="flow-wrap justify-center mb-10">
-<div class="flow-node"><div class="text-[11px] font-mono accent font-semibold mb-1">01</div><div class="font-semibold text-[14px] mb-1">Request + Hold</div><p class="text-[12px] text-[#536471]">Non-custodial hold.</p></div>
+<div class="flow-node"><div class="text-[11px] font-mono accent font-semibold mb-1">1</div><div class="font-semibold text-[14px] mb-1">Hold</div><p class="text-[12px] text-[#536471]">Buyer authorizes the amount. Funds stay with the payment provider — not with us.</p></div>
 <div class="flow-arrow">→</div>
-<div class="flow-node"><div class="text-[11px] font-mono accent font-semibold mb-1">02</div><div class="font-semibold text-[14px] mb-1">Pinned Call</div><p class="text-[12px] text-[#536471]">SSRF-safe fetch.</p></div>
+<div class="flow-node"><div class="text-[11px] font-mono accent font-semibold mb-1">2</div><div class="font-semibold text-[14px] mb-1">Call</div><p class="text-[12px] text-[#536471]">We call the API or tool and measure what comes back.</p></div>
 <div class="flow-arrow">→</div>
-<div class="flow-node"><div class="text-[11px] font-mono accent font-semibold mb-1">03</div><div class="font-semibold text-[14px] mb-1">SLA Evaluate</div><p class="text-[12px] text-[#536471]">Schema · latency · confidence.</p></div>
+<div class="flow-node"><div class="text-[11px] font-mono accent font-semibold mb-1">3</div><div class="font-semibold text-[14px] mb-1">Judge</div><p class="text-[12px] text-[#536471]">Does it match the rules? Quality, speed, structure.</p></div>
 <div class="flow-arrow">→</div>
 <div class="flow-end">
-<div class="flow-settled"><div class="text-[11px] font-semibold text-emerald-700">SETTLED</div><p class="text-[12px]">Capture · receipt.</p></div>
-<div class="flow-disputed"><div class="text-[11px] font-semibold text-rose-700">DISPUTED</div><p class="text-[12px]">Buyer pays <strong>$0</strong>.</p></div>
+<div class="flow-ok"><div class="text-[11px] font-semibold text-emerald-700 mb-0.5">PASS</div><p class="text-[12px] text-emerald-900/80">Charge goes through. Seller paid. Proof receipt.</p></div>
+<div class="flow-bad"><div class="text-[11px] font-semibold text-rose-700 mb-0.5">FAIL</div><p class="text-[12px] text-rose-900/80">Hold cancelled. Buyer pays <strong>$0</strong>.</p></div>
 </div></div>
+<div class="grid sm:grid-cols-3 gap-4">
+<div class="card rounded-2xl p-5"><h3 class="font-semibold mb-1.5">We never hold money</h3><p class="text-[14px] text-[#536471]">Settlement on normal payment rails. No escrow risk for the platform.</p></div>
+<div class="card rounded-2xl p-5"><h3 class="font-semibold mb-1.5">Rules are enforceable</h3><p class="text-[14px] text-[#536471]">“Zero charge on defect” is how the system works — fail always means no charge.</p></div>
+<div class="card rounded-2xl p-5"><h3 class="font-semibold mb-1.5">Every call leaves a trail</h3><p class="text-[14px] text-[#536471]">A signed receipt for pass or fail. Fewer disputes. Clearer support.</p></div>
+</div></div></section>
+<section id="value" class="py-16 sm:py-20 px-5"><div class="max-w-5xl mx-auto">
+<p class="label mb-2">What you get</p>
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Why a marketplace cares</h2>
+<p class="text-[#536471] text-lg max-w-2xl mb-10">You already own discovery and distribution. This adds the missing piece: people only pay when the tool actually delivered.</p>
 <div class="grid sm:grid-cols-2 gap-4">
-<div class="card rounded-2xl p-5 border-emerald-200/80 bg-emerald-50/40"><div class="text-[13px] font-semibold text-emerald-700 mb-2">SETTLED</div><p class="text-[14px] text-[#536471]">Capture hold, meter, Ed25519 receipt.</p></div>
-<div class="card rounded-2xl p-5 border-rose-200/80 bg-rose-50/40"><div class="text-[13px] font-semibold text-rose-700 mb-2">DISPUTED (I-1)</div><p class="text-[14px] text-[#536471]">amount_cents=0. Enforced by tests.</p></div>
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">Conversion</div><p class="text-[15px] text-[#536471] leading-relaxed">“You only pay if it works” is stronger than “pay and hope.” More teams try paid tools. More of them stay.</p></div>
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">Retention & support</div><p class="text-[15px] text-[#536471] leading-relaxed">Fewer tickets about charged failures. Clear proof when something passed or failed. Less refund noise.</p></div>
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">New margin</div><p class="text-[15px] text-[#536471] leading-relaxed">A small take on volume through the gate. Grows with catalog and agent traffic.</p></div>
+<div class="card rounded-2xl p-6"><div class="text-[13px] font-semibold accent mb-2">Positioning</div><p class="text-[15px] text-[#536471] leading-relaxed">You become the place where paid tools are quality-gated — not only listed. Hard to copy with marketing alone.</p></div>
 </div></div></section>
-<section id="guarantees" class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<div class="text-center mb-10"><p class="label mb-2">Invariants</p><h2 class="text-2xl sm:text-3xl font-bold mb-2">Guarantees enforced by code & tests</h2></div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-<div class="card rounded-2xl p-5"><div class="text-[12px] font-mono accent font-semibold mb-1">I-1</div><h3 class="font-semibold mb-1">Zero Charge on Defect</h3><p class="text-[13px] text-[#536471]">DISPUTED → amount_cents=0.</p></div>
-<div class="card rounded-2xl p-5"><div class="text-[12px] font-mono accent font-semibold mb-1">I-2</div><h3 class="font-semibold mb-1">Integer Double-Entry</h3><p class="text-[13px] text-[#536471]">bigint cents, 5 accounts.</p></div>
-<div class="card rounded-2xl p-5"><div class="text-[12px] font-mono accent font-semibold mb-1">I-3</div><h3 class="font-semibold mb-1">SSRF & DNS Pinning</h3><p class="text-[13px] text-[#536471]">Private IPs rejected.</p></div>
-<div class="card rounded-2xl p-5"><div class="text-[12px] font-mono accent font-semibold mb-1">I-4</div><h3 class="font-semibold mb-1">Safe Failover</h3><p class="text-[13px] text-[#536471]">POST restricted.</p></div>
-<div class="card rounded-2xl p-5"><div class="text-[12px] font-mono accent font-semibold mb-1">I-5</div><h3 class="font-semibold mb-1">Ed25519 Receipts</h3><p class="text-[13px] text-[#536471]">RFC 8785 verifiable.</p></div>
-<div class="card rounded-2xl p-5"><div class="text-[12px] font-mono accent font-semibold mb-1">I-6</div><h3 class="font-semibold mb-1">GDPR Zero-Retention</h3><p class="text-[13px] text-[#536471]">Optional payload scrub.</p></div>
-</div></div></section>
-<section id="agensi" class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<div class="grid lg:grid-cols-2 gap-10 items-center">
-<div><p class="label mb-2">Strategic fit</p><h2 class="text-2xl sm:text-3xl font-bold mb-4">Built for marketplaces like Agensi</h2>
-<p class="text-[#536471] text-lg mb-6">Agensi owns discovery. VeriClear owns trust & settlement.</p>
-<ul class="space-y-3 text-[15px]">
-<li class="flex gap-2.5"><span class="text-[#1d9bf0] font-bold">✓</span><span>Quality-gate every paid tool call</span></li>
-<li class="flex gap-2.5"><span class="text-[#1d9bf0] font-bold">✓</span><span>Higher conversion</span></li>
-<li class="flex gap-2.5"><span class="text-[#1d9bf0] font-bold">✓</span><span>New take-rate on settled volume</span></li>
-<li class="flex gap-2.5"><span class="text-[#1d9bf0] font-bold">✓</span><span>Cryptographic receipts</span></li>
-<li class="flex gap-2.5"><span class="text-[#1d9bf0] font-bold">✓</span><span>Clear differentiator</span></li>
-</ul></div>
-<div class="glass rounded-3xl p-8"><blockquote class="text-xl font-semibold leading-snug mb-4">“Call any tool through Agensi — you only pay when the result meets the quality bar, and you get a cryptographic receipt.”</blockquote>
-<p class="text-[14px] text-[#536471]">Product and monetization unlock.</p></div>
-</div></div></section>
-<section id="economics" class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<div class="text-center mb-10"><p class="label mb-2">Economics</p><h2 class="text-2xl sm:text-3xl font-bold mb-2">Deal structures & unit economics</h2></div>
-<div class="grid md:grid-cols-3 gap-4 mb-8">
-<div class="card rounded-2xl p-6"><div class="text-[12px] font-semibold accent mb-2">Option A</div><h3 class="font-bold text-lg mb-1">Acquisition</h3><p class="text-[13px] text-[#536471] mb-4">Full IP + codebase.</p><div class="text-2xl font-bold">$120k – $280k</div></div>
-<div class="card rounded-2xl p-6 ring-2 ring-[#1d9bf0]/30 relative"><div class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#1d9bf0] text-white text-[10px] font-bold">RECOMMENDED</div><div class="text-[12px] font-semibold accent mb-2">Option B</div><h3 class="font-bold text-lg mb-1">Partnership</h3><p class="text-[13px] text-[#536471] mb-4">White-label in Agensi Tools.</p><div class="text-2xl font-bold">$40–80k + share</div></div>
-<div class="card rounded-2xl p-6"><div class="text-[12px] font-semibold accent mb-2">Option C</div><h3 class="font-bold text-lg mb-1">SAFE</h3><p class="text-[13px] text-[#536471] mb-4">Co-build multi-tenant.</p><div class="text-2xl font-bold">$150–300k</div></div>
+<section id="deal" class="py-16 sm:py-20 px-5"><div class="max-w-5xl mx-auto">
+<div class="text-center mb-10"><p class="label mb-2">The deal</p><h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">One recommended path</h2>
+<p class="text-[#536471] max-w-xl mx-auto">Strategic partnership. Low upfront risk. Shared upside on real volume.</p></div>
+<div class="card rounded-2xl p-6 sm:p-8 mb-8 ring-2 ring-[#1d9bf0]/25">
+<div class="flex flex-wrap items-center gap-2 mb-4">
+<span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-[#1d9bf0] text-white">Recommended</span>
+<span class="text-[13px] text-[#536471]">Strategic partnership</span>
 </div>
-<div class="card rounded-2xl overflow-hidden"><div class="px-5 py-4 border-b border-black/5"><h3 class="font-semibold">Unit economics</h3><p class="text-[13px] text-[#536471]">2.5–4% take-rate on settled volume</p></div>
-<table class="econ"><thead><tr><th>Volume</th><th>Take-rate</th><th>Revenue</th><th>Margin</th></tr></thead>
+<h3 class="text-xl font-bold mb-2">Integrate VeriClear as your quality + settlement layer</h3>
+<p class="text-[#536471] mb-6 max-w-2xl">White-label or clearly branded inside your product. We help with integration. You keep the customer relationship and the catalog.</p>
+<div class="grid sm:grid-cols-3 gap-4 mb-6">
+<div class="rounded-xl bg-[#f7f9f9] p-4"><div class="text-[12px] text-[#536471] mb-1">Upfront</div><div class="text-2xl font-bold">$50–70k</div><div class="text-[12px] text-[#536471] mt-1">integration & packaging</div></div>
+<div class="rounded-xl bg-[#f7f9f9] p-4"><div class="text-[12px] text-[#536471] mb-1">Revenue share</div><div class="text-2xl font-bold">18–22%</div><div class="text-[12px] text-[#536471] mt-1">of take on gated volume</div></div>
+<div class="rounded-xl bg-[#f7f9f9] p-4"><div class="text-[12px] text-[#536471] mb-1">Term</div><div class="text-2xl font-bold">Negotiable</div><div class="text-[12px] text-[#536471] mt-1">exclusivity options</div></div>
+</div>
+<p class="text-[14px] text-[#536471]">No large acquisition check. Value is proven on live traffic. If volume does not show up, your ongoing cost stays low.</p>
+</div>
+<div class="card rounded-2xl overflow-hidden mb-8">
+<div class="px-5 py-4 border-b border-black/5"><h3 class="font-semibold">Conservative unit economics</h3><p class="text-[13px] text-[#536471] mt-0.5">Tighter assumptions. What has to be true for this to work.</p></div>
+<table class="econ"><thead><tr><th>Monthly gated volume</th><th>Your take (3%)</th><th>Share to layer (20%)</th><th>Your net from layer</th></tr></thead>
 <tbody>
-<tr><td class="font-medium">$200k</td><td>2.5–4%</td><td class="accent font-medium">$5–8k</td><td>~70–80%</td></tr>
-<tr><td class="font-medium">$500k</td><td>2.5–4%</td><td class="accent font-medium">$12.5–20k</td><td>~70–80%</td></tr>
-<tr><td class="font-medium">$1.5M</td><td>2.5–4%</td><td class="accent font-medium">$37.5–60k</td><td>~70–80%</td></tr>
-</tbody></table></div></div></section>
-<section id="roi" class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<div class="text-center mb-10"><p class="label mb-2">Returns</p><h2 class="text-2xl sm:text-3xl font-bold mb-2">ROI, LTV/CAC and price rationale</h2>
-<p class="text-[#536471] max-w-2xl mx-auto">Illustrative framework — stress-test the deal, not a forecast.</p></div>
-<div class="card rounded-2xl p-6 mb-6"><h3 class="font-semibold text-lg mb-1">LTV / CAC (marketplace side)</h3>
-<p class="text-[13px] text-[#536471] mb-5">How a quality-gate can improve payback on paid tool customers.</p>
-<table class="econ"><thead><tr><th>Metric</th><th>Without gate</th><th>With VeriClear</th><th>Delta</th></tr></thead>
-<tbody>
-<tr><td class="font-medium">Gross margin</td><td>~55–65%</td><td class="accent font-medium">~70–80%</td><td>+10–15 pp</td></tr>
-<tr><td class="font-medium">Monthly churn</td><td>6–9%</td><td class="accent font-medium">4–6%</td><td>Trust ↑</td></tr>
-<tr><td class="font-medium">LTV (24 mo, $40 ARPU)</td><td>~$380–480</td><td class="accent font-medium">~$520–680</td><td>+30–40%</td></tr>
-<tr><td class="font-medium">CAC</td><td>$120–180</td><td>$120–180</td><td>Same</td></tr>
-<tr><td class="font-medium">LTV : CAC</td><td>~2.5–3.5×</td><td class="accent font-medium">~3.5–5.0×</td><td>Healthier</td></tr>
-<tr><td class="font-medium">Payback (mo)</td><td>4–6</td><td class="accent font-medium">3–4</td><td>Faster</td></tr>
+<tr><td class="font-medium">$150k</td><td>$4.5k</td><td>$0.9k</td><td class="accent font-medium">$3.6k / mo</td></tr>
+<tr><td class="font-medium">$400k</td><td>$12k</td><td>$2.4k</td><td class="accent font-medium">$9.6k / mo</td></tr>
+<tr><td class="font-medium">$800k</td><td>$24k</td><td>$4.8k</td><td class="accent font-medium">$19.2k / mo</td></tr>
 </tbody></table>
-<p class="text-[12px] text-[#536471] mt-4">Assumptions: $40 ARPU; margin after rails; churn drop from zero-charge-on-defect.</p></div>
-<div class="grid md:grid-cols-2 gap-4 mb-6">
-<div class="card rounded-2xl p-6"><h3 class="font-semibold text-lg mb-3">ROI — Partnership</h3>
-<p class="text-[13px] text-[#536471] mb-4">$60k upfront + 20% of layer take.</p>
-<table class="econ text-[13px]">
-<tr><td>Volume Y1 avg</td><td class="font-medium text-right">$400k/mo</td></tr>
-<tr><td>Take 3%</td><td class="font-medium text-right">$12k/mo</td></tr>
-<tr><td>Share 20%</td><td class="font-medium text-right">$2.4k/mo</td></tr>
-<tr><td>Y1 gross</td><td class="font-medium text-right accent">~$29k</td></tr>
-<tr><td>Upfront</td><td class="font-medium text-right">$60k</td></tr>
-<tr><td>ROI Y1</td><td class="font-medium text-right accent">~48%</td></tr>
-<tr><td>Payback</td><td class="font-medium text-right">~25 mo</td></tr>
-</table>
-<p class="text-[12px] text-[#536471] mt-3">At $1M/mo, Y1 return >100%.</p></div>
-<div class="card rounded-2xl p-6"><h3 class="font-semibold text-lg mb-3">ROI — Acquisition</h3>
-<p class="text-[13px] text-[#536471] mb-4">Buy at $180k mid-point.</p>
-<table class="econ text-[13px]">
-<tr><td>Price</td><td class="font-medium text-right">$180k</td></tr>
-<tr><td>Y1 volume</td><td class="font-medium text-right">$300k/mo</td></tr>
-<tr><td>Take 3%</td><td class="font-medium text-right">3%</td></tr>
-<tr><td>Y1 gross</td><td class="font-medium text-right accent">~$108k</td></tr>
-<tr><td>Ops Y1</td><td class="font-medium text-right">~$30k</td></tr>
-<tr><td>Y1 net</td><td class="font-medium text-right accent">~$78k</td></tr>
-<tr><td>ROI Y1</td><td class="font-medium text-right accent">~43%</td></tr>
-<tr><td>Payback</td><td class="font-medium text-right">~2.3 y</td></tr>
-</table>
-<p class="text-[12px] text-[#536471] mt-3">At $1M+/mo, payback <12 mo.</p></div>
+<div class="px-5 py-3 bg-[#f7f9f9] text-[12px] text-[#536471]">Volume = only traffic through the gate. Final rates are negotiated.</div>
 </div>
-<div class="card rounded-2xl p-6 mb-6"><h3 class="font-semibold text-lg mb-1">3-year cash flow (approx. IRR)</h3>
-<p class="text-[13px] text-[#536471] mb-5">$180k buy; volume $250k→$500k→$1M/mo; 3% take; ~75% contribution.</p>
-<table class="econ"><thead><tr><th>Year</th><th>Volume</th><th>Gross</th><th>Contribution</th><th>Net</th></tr></thead>
+<div class="card rounded-2xl p-6 mb-8">
+<h3 class="font-semibold text-lg mb-1">LTV / CAC — conservative view</h3>
+<p class="text-[13px] text-[#536471] mb-5">What changes if “only pay when it works” is real.</p>
+<table class="econ"><thead><tr><th>Metric</th><th>Without gate</th><th>With VeriClear</th></tr></thead>
 <tbody>
-<tr><td class="font-medium">0</td><td>—</td><td>—</td><td>—</td><td class="text-rose-600 font-medium">−$180k</td></tr>
-<tr><td class="font-medium">1</td><td>$250k/mo</td><td>$90k</td><td>$67.5k</td><td class="accent font-medium">+$50k</td></tr>
-<tr><td class="font-medium">2</td><td>$500k/mo</td><td>$180k</td><td>$135k</td><td class="accent font-medium">+$110k</td></tr>
-<tr><td class="font-medium">3</td><td>$1M/mo</td><td>$360k</td><td>$270k</td><td class="accent font-medium">+$230k</td></tr>
+<tr><td class="font-medium">Effective margin</td><td>~55–60%</td><td class="accent font-medium">~65–72%</td></tr>
+<tr><td class="font-medium">Monthly churn (paid)</td><td>7–9%</td><td class="accent font-medium">5–7%</td></tr>
+<tr><td class="font-medium">LTV (18 mo, $35 ARPU)</td><td>~$280–340</td><td class="accent font-medium">~$360–430</td></tr>
+<tr><td class="font-medium">CAC</td><td>$140–180</td><td>$140–180</td></tr>
+<tr><td class="font-medium">LTV : CAC</td><td>~1.8–2.3×</td><td class="accent font-medium">~2.3–2.8×</td></tr>
+<tr><td class="font-medium">Payback</td><td>5–7 months</td><td class="accent font-medium">4–5 months</td></tr>
 </tbody></table>
-<div class="mt-4 grid sm:grid-cols-3 gap-3">
-<div class="rounded-xl bg-[#f7f9f9] p-4 text-center"><div class="text-[12px] text-[#536471]">Cumulative Y1–Y3</div><div class="text-xl font-bold accent">~$390k</div></div>
-<div class="rounded-xl bg-[#f7f9f9] p-4 text-center"><div class="text-[12px] text-[#536471]">Multiple</div><div class="text-xl font-bold accent">~2.2×</div></div>
-<div class="rounded-xl bg-[#f7f9f9] p-4 text-center"><div class="text-[12px] text-[#536471]">Approx. IRR</div><div class="text-xl font-bold accent">~35–45%</div></div>
+<p class="text-[12px] text-[#536471] mt-4">Deliberately not aggressive. Improvement from fewer refunds, slightly better retention, higher willingness to try paid tools.</p>
 </div>
-<p class="text-[12px] text-[#536471] mt-3">Higher volume → IRR 50%+. Slower ramp → ~20%.</p></div>
-<div class="card rounded-2xl p-6"><h3 class="font-semibold text-lg mb-3">Where the price ranges come from</h3>
-<div class="grid md:grid-cols-2 gap-6 text-[14px] text-[#536471]">
-<div><p class="font-semibold text-[#0f1419] mb-2">Acquisition $120k–$280k</p>
-<ul class="space-y-2 list-disc pl-4">
-<li><strong>Floor (~$120k)</strong> — early infra; founder time + IP.</li>
-<li><strong>Mid (~$180k)</strong> — production codebase + strategic fit.</li>
-<li><strong>Ceiling (~$280k)</strong> — avoided 12–18 mo build + exclusivity.</li>
-</ul></div>
-<div><p class="font-semibold text-[#0f1419] mb-2">Partnership $40–80k + 15–25%</p>
-<ul class="space-y-2 list-disc pl-4">
-<li><strong>Upfront</strong> — integration + white-label packaging.</li>
-<li><strong>Rev-share 15–25%</strong> — of take on gated volume.</li>
-<li><strong>Why not higher upfront</strong> — value proven on live volume.</li>
-</ul></div>
+<div class="card rounded-2xl p-6 mb-8">
+<h3 class="font-semibold text-lg mb-3">Partnership payback (tight case)</h3>
+<p class="text-[13px] text-[#536471] mb-4">Upfront $60k. Share 20% of a 3% take. Slow ramp on purpose.</p>
+<table class="econ"><thead><tr><th>Period</th><th>Avg monthly volume</th><th>Layer share / mo</th><th>Cumulative</th></tr></thead>
+<tbody>
+<tr><td class="font-medium">Months 1–6</td><td>$100k</td><td>~$0.6k</td><td class="accent font-medium">~$3.6k</td></tr>
+<tr><td class="font-medium">Months 7–12</td><td>$250k</td><td>~$1.5k</td><td class="accent font-medium">~$12.6k</td></tr>
+<tr><td class="font-medium">Year 2 avg</td><td>$450k</td><td>~$2.7k</td><td class="accent font-medium">~$45k (Y2 alone)</td></tr>
+</tbody></table>
+<p class="text-[13px] text-[#536471] mt-4">Upfront recovers over roughly <strong>18–24 months</strong> in a cautious ramp. If volume hits $500k+/mo sooner, payback moves under 15 months. If volume stays small, ongoing cost stays small.</p>
 </div>
-<div class="mt-5 p-4 rounded-xl bg-[#f0f7ff] border border-[#1d9bf0]/15 text-[13px]">
-<strong>Comparables:</strong> early B2B infra / payments middleware tuck-ins often clear mid-six figures when buyer has distribution. Strategic fit and avoided build cost push to upper half of the band.
-</div></div></div></section>
-<section id="stage" class="py-16 px-5"><div class="max-w-5xl mx-auto">
-<div class="text-center mb-10"><p class="label mb-2">Stage</p><h2 class="text-2xl sm:text-3xl font-bold mb-2">November 2026</h2></div>
-<div class="grid md:grid-cols-2 gap-6">
-<div class="card rounded-2xl p-6"><h3 class="text-[13px] font-semibold text-emerald-600 mb-3">● Implemented</h3>
-<ul class="space-y-2 text-[14px]"><li>● Non-custodial proxy</li><li>● Integer-cent ledger</li><li>● Ed25519 receipts</li><li>● SSRF + DNS pinning</li><li>● Stripe / x402</li><li>● CI, OpenAPI, Docker</li></ul></div>
-<div class="card rounded-2xl p-6"><h3 class="text-[13px] font-semibold text-amber-600 mb-3">○ Next</h3>
-<ul class="space-y-2 text-[14px]"><li>○ Multi-tenant dashboard</li><li>○ Policy builder</li><li>○ Analytics</li><li>○ Hosted SaaS</li></ul>
-<div class="mt-4 p-3 rounded-xl bg-[#f7f9f9] text-[13px]">Node ≥22 · PG 16 · Redis · TS</div></div>
+<div class="card rounded-2xl p-6">
+<h3 class="font-semibold text-lg mb-3">Why $50–70k upfront</h3>
+<ul class="space-y-3 text-[14px] text-[#536471]">
+<li class="flex gap-2"><span class="text-[#1d9bf0] font-bold">·</span><span><strong class="text-[#0f1419]">Covers real integration</strong> — packaging, hardening, support. Not a PDF and a handshake.</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0] font-bold">·</span><span><strong class="text-[#0f1419]">Keeps your risk bounded</strong> — no $200k+ check before you see volume.</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0] font-bold">·</span><span><strong class="text-[#0f1419]">Aligns incentives</strong> — most value is in the share. We only do well if gated volume does.</span></li>
+<li class="flex gap-2"><span class="text-[#1d9bf0] font-bold">·</span><span><strong class="text-[#0f1419]">Signals seriousness</strong> — free pilots attract curiosity; a clear partnership attracts operators who will ship.</span></li>
+</ul>
 </div></div></section>
 <section id="contact" class="py-16 sm:py-24 px-5"><div class="max-w-xl mx-auto text-center">
-<h2 class="text-2xl sm:text-3xl font-bold mb-4">Let’s talk</h2>
-<p class="text-[#536471] text-lg mb-8">Acquisition, partnership, or co-build.</p>
-<div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-<a href="mailto:prodazzha44@gmail.com" class="w-full sm:w-auto px-7 py-3 rounded-full font-semibold text-[15px] btn-primary">prodazzha44@gmail.com</a>
-<a href="https://github.com/ppiiyo/VeriClear" class="w-full sm:w-auto px-7 py-3 rounded-full font-semibold text-[15px] btn-secondary">GitHub</a>
-</div>
-<p class="text-[13px] text-[#536471]"><a href="https://github.com/ppiiyo/VeriClear" class="accent">github.com/ppiiyo/VeriClear</a> · Apache 2.0</p>
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Let’s talk</h2>
+<p class="text-[#536471] text-lg mb-8 leading-relaxed">If you are building the marketplace or agent platform that wants to own trust — not only discovery — this is the conversation.</p>
+<a href="mailto:prodazzha44@gmail.com" class="inline-flex px-8 py-3.5 rounded-full font-semibold text-[15px] btn-primary">prodazzha44@gmail.com</a>
+<p class="mt-8 text-[13px] text-[#536471]">Partnership-first. Fast to a concrete term sheet if the fit is real.</p>
 </div></section>
-<footer class="py-8 border-t border-black/5 px-5"><div class="max-w-5xl mx-auto flex justify-between text-[13px] text-[#536471]"><span>VeriClear</span><span>2026</span></div></footer>
+<footer class="py-8 border-t border-black/5 px-5"><div class="max-w-5xl mx-auto flex justify-between text-[13px] text-[#536471]"><span>VeriClear · Quality-gate before payment</span><span>2026</span></div></footer>
 </div></body></html>
